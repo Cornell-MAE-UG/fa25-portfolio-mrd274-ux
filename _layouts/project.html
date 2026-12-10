@@ -8,7 +8,7 @@ layout: default
     {% for img in page.images %}
         <p><img src="{{ img | relative_url }}" alt="{{ page.title }} image {{ forloop.index }}" class="project-image" /></p>
     {% endfor %}
-{% elsif page.image %}
+{% elsif page.image and page.hide_project_image != true %}
     <p><img src="{{ page.image | relative_url }}" alt="{{ page.imagealt }}" class="project-image" /></p>
 {% endif %}
 

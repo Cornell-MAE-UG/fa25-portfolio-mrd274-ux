@@ -4,111 +4,119 @@ title: Effects of Medicine on the Heart
 description: Control Systems Project
 technologies: System Dynamics, Feedback Control, Mathematical Modeling
 image: assets/images/heart-closed-loop.png
-images:
-- assets/images/heart-open-loop.png
-- assets/images/heart-closed-loop.png
+wide_layout: true
+hide_project_image: true
 ---
 
-## Overview
+<div class="heart-simulation-page">
 
-**Author:** Mouhammad Dia  
-**Course:** MAE 3260 – Final Group Project
+<p class="heart-project-kicker">CONTROL SYSTEMS <span>·</span> MAE 3260</p>
 
----
+<p class="heart-project-lede">A dynamic model of heart-rate response that compares a fixed medication dose with feedback control that adjusts the input using measured heart rate.</p>
 
-## Problem Statement
+<div class="heart-project-meta" aria-label="Project details">
+  <div><strong>Project</strong><span>Final Group Project</span></div>
+  <div><strong>Author</strong><span>Mouhammad Dia</span></div>
+  <div><strong>Focus</strong><span>System Dynamics &amp; Feedback Control</span></div>
+</div>
 
-This project models medicine meant to keep a patient's heart rate low and steady. It compares a constant-dose (open-loop) approach with a feedback-controlled (closed-loop) approach that adjusts the dose based on measured heart rate.
+<section class="heart-project-section">
+  <h2>System Model</h2>
+  <p>The heart is represented as a first-order dynamic system. Its heart rate changes in response to natural regulation, medication, and external disturbances.</p>
 
-### System Model
+  <div class="heart-equation" role="math" aria-label="Rate of change of heart rate equals negative a times heart rate minus resting heart rate, minus b times medication input, plus disturbance">
+    <var>dH</var>/<var>dt</var> = −<var>a</var>(<var>H</var> − <var>H</var><sub>0</sub>) − <var>b</var><var>u</var>(<var>t</var>) + <var>d</var>(<var>t</var>)
+  </div>
 
-The heart is modeled as a first-order dynamic system:
+  <div class="heart-variable-grid" aria-label="Model variables">
+    <div><strong><var>H(t)</var></strong><span>Actual heart rate (bpm)</span></div>
+    <div><strong><var>H</var><sub>0</sub></strong><span>Natural resting heart rate</span></div>
+    <div><strong><var>u(t)</var></strong><span>Effective medication input</span></div>
+    <div><strong><var>d(t)</var></strong><span>Disease- or stress-related disturbance</span></div>
+    <div><strong><var>a</var></strong><span>Natural heart-rate regulation coefficient</span></div>
+    <div><strong><var>b</var></strong><span>Medication effectiveness coefficient</span></div>
+  </div>
+</section>
 
-$$
-\frac{dH}{dt} = -a(H - H_0) - b\,u(t) + d(t)
-$$
+<section class="heart-project-section">
+  <h2>Two Control Strategies</h2>
+  <p>The diagrams contrast a predetermined medication input with a closed-loop design that uses the measured heart rate to adjust the dose.</p>
 
-where:
-- **$$H(t)$$** = actual heart rate (bpm)
-- **$$H_0$$** = natural resting heart rate (bpm)
-- **$$u(t)$$** = effective medication input
-- **$$d(t)$$** = disturbance caused by disease or stress
-- **$$a$$** = natural heart rate regulation coefficient
-- **$$b$$** = medication effectiveness coefficient
+  <div class="heart-diagram-grid">
+    <figure>
+      <img src="{{ '/assets/images/heart-open-loop.png' | relative_url }}" alt="Open-loop block diagram: constant medication enters the heart, with disease as a disturbance and heart rate as the output" loading="lazy">
+      <figcaption><strong>Open loop</strong> · A constant dose is applied without measuring the resulting heart rate.</figcaption>
+    </figure>
+    <figure>
+      <img src="{{ '/assets/images/heart-closed-loop.png' | relative_url }}" alt="Closed-loop block diagram: measured heart rate feeds back to a medicine controller that adjusts input to the heart" loading="lazy">
+      <figcaption><strong>Closed loop</strong> · A sensor feeds heart-rate measurements back to a controller that adjusts the medication input.</figcaption>
+    </figure>
+  </div>
+</section>
 
----
+<section class="heart-project-section">
+  <h2>Open-Loop System</h2>
+  <p>In an open-loop system, medicine is administered according to a predetermined input, with no automatic adjustment based on measured heart rate.</p>
+  <div class="heart-equation" role="math" aria-label="Medication input of t equals constant dose u zero">
+    <var>u(t)</var> = <var>u</var><sub>0</sub>
+  </div>
+  <p>The resulting model is:</p>
+  <div class="heart-equation" role="math" aria-label="Rate of change of heart rate equals negative a times heart rate minus resting heart rate, minus b times constant dose, plus disturbance">
+    <var>dH</var>/<var>dt</var> = −<var>a</var>(<var>H</var> − <var>H</var><sub>0</sub>) − <var>b</var><var>u</var><sub>0</sub> + <var>d(t)</var>
+  </div>
+  <p class="heart-note"><strong>Limitation:</strong> If disease severity changes, the dose stays constant and may leave heart rate above or below the desired value.</p>
+</section>
 
-## Open-Loop System
+<section class="heart-project-section">
+  <h2>Closed-Loop System</h2>
+  <p>In a closed-loop system, heart rate is measured continuously and the medication input is adjusted in response to the difference between the measured and desired rates.</p>
 
-![Open-loop block diagram](/assets/images/heart-open-loop.png)
+  <h3>Proportional Feedback Control</h3>
+  <div class="heart-equation-stack">
+    <div class="heart-equation" role="math" aria-label="Error equals desired heart rate minus actual heart rate">
+      <var>e(t)</var> = <var>r(t)</var> − <var>H(t)</var>
+    </div>
+    <div class="heart-equation" role="math" aria-label="Medication input equals negative proportional gain times error">
+      <var>u(t)</var> = −<var>K</var><sub>p</sub><var>e(t)</var>
+    </div>
+  </div>
+  <p>Substituting the feedback law into the system model gives:</p>
+  <div class="heart-equation" role="math" aria-label="Rate of change of heart rate equals negative a times heart rate minus resting heart rate, minus b K p times heart rate minus desired rate, plus disturbance">
+    <var>dH</var>/<var>dt</var> = −<var>a</var>(<var>H</var> − <var>H</var><sub>0</sub>) − <var>bK</var><sub>p</sub>(<var>H</var> − <var>r</var>) + <var>d(t)</var>
+  </div>
 
-In an open-loop system, medicine is given according to a predetermined input, with no automatic adjustment based on heart rate measurements:
+  <h3>Control Loop</h3>
+  <ol class="heart-control-steps">
+    <li><strong>Measure</strong><span>A heart-rate sensor sends the actual rate, <var>H(t)</var>, to the controller.</span></li>
+    <li><strong>Compare</strong><span>The controller calculates the error between the desired rate, <var>r(t)</var>, and <var>H(t)</var>.</span></li>
+    <li><strong>Adjust</strong><span>The controller changes the medication input based on the error.</span></li>
+    <li><strong>Bound</strong><span>The input is constrained to avoid negative or excessive administration.</span></li>
+  </ol>
+</section>
 
-$$
-u(t) = u_0
-$$
+<section class="heart-project-section">
+  <h2>Medication Selection</h2>
+  <p><strong>Esmolol</strong> was selected for the model because it is a fast-acting beta blocker with an elimination half-life of about nine minutes. Its short duration makes it useful for illustrating how a controller might adjust medication input over time.</p>
+</section>
 
-Therefore:
+<section class="heart-project-section">
+  <h2>Key Insights</h2>
+  <ul class="heart-insights">
+    <li>Increasing <var>u(t)</var> increases the modeled heart-rate-reducing effect.</li>
+    <li>Decreasing <var>u(t)</var> reduces the medication's influence.</li>
+    <li>The coefficient <var>b</var> represents heart-rate sensitivity to medication.</li>
+    <li>Feedback control adjusts the input to improve disturbance rejection.</li>
+  </ul>
+</section>
 
-$$
-\dot{H} = -a(H - H_0) - b\,u_0 + d(t)
-$$
+<section class="heart-project-section heart-limitations">
+  <h2>Model Limitations</h2>
+  <ul>
+    <li><strong>Instantaneous response:</strong> The model assumes the medication acts instantly and linearly.</li>
+    <li><strong>Pharmacokinetics:</strong> Real medications have absorption and elimination dynamics.</li>
+    <li><strong>Nonlinear effects:</strong> Physiological responses are nonlinear and subject to constraints.</li>
+    <li><strong>Clinical validity:</strong> This is a theoretical engineering model, not a clinically validated medication-delivery system or treatment recommendation.</li>
+  </ul>
+</section>
 
-**Limitation:** If the severity of the disease changes, the medication input stays constant, which can leave the heart rate above or below the desired value.
-
----
-
-## Closed-Loop System
-
-![Closed-loop block diagram](/assets/images/heart-closed-loop.png)
-
-In a closed-loop system, heart rate is measured continuously and the medication input is adjusted accordingly.
-
-### Proportional Feedback Control
-
-$$
-e(t) = r(t) - H(t)
-$$
-
-$$
-u(t) = -K_p\,e(t)
-$$
-
-Substituting into the original ODE:
-
-$$
-\dot{H} = -a(H - H_0) - b K_p (H - r) + d(t)
-$$
-
-### How It Works
-
-1. **Measure:** A heart rate sensor feeds the actual heart rate $$H(t)$$ back to the controller
-2. **Compare:** The controller computes the error between the desired rate $$r(t)$$ and $$H(t)$$
-3. **Adjust:**
-   - Heart rate **above** the desired value → medication **increases**
-   - Heart rate **falling toward** the desired value → medication **decreases**
-4. **Bound:** The input is limited to prevent negative or excessive administration
-
----
-
-## Medication Selection
-
-**Esmolol** fits this model best. It is a fast-acting beta blocker with a short elimination half-life of about **nine minutes**, so its effects can be adjusted more readily than those of longer-acting medications. This makes it well suited to illustrating closed-loop control.
-
----
-
-## System Dynamics Insights
-
-- Increasing $$u(t)$$ increases the heart-rate-reducing effect
-- Decreasing $$u(t)$$ reduces the medication's influence
-- $$b$$ represents the sensitivity of heart rate to the medication
-- Feedback control adjusts the input to improve disturbance rejection
-
----
-
-## Model Limitations
-
-1. **Instantaneous Response:** The model assumes the medication acts instantly and linearly
-2. **Pharmacokinetics:** Real medications have absorption and elimination dynamics
-3. **Nonlinear Effects:** Real physiological responses are nonlinear and subject to constraints
-4. **Clinical Validity:** The proposed closed-loop system is a theoretical engineering model, not a clinically validated medication delivery system
+</div>
