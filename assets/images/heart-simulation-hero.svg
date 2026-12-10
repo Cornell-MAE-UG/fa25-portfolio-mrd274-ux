@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="title description">
+  <title id="title">Heart simulation system diagram</title>
+  <description id="description">A technical illustration of a heart-inspired pump, fluid flow, and pressure data.</description>
+  <rect width="1200" height="675" fill="#f4f7fb"/>
+  <g stroke="#d6deea" stroke-width="1">
+    <path d="M0 112H1200M0 224H1200M0 336H1200M0 448H1200M0 560H1200"/>
+    <path d="M150 0V675M300 0V675M450 0V675M600 0V675M750 0V675M900 0V675M1050 0V675"/>
+  </g>
+  <rect x="55" y="55" width="1090" height="565" rx="24" fill="#fff" stroke="#c8d2e1"/>
+  <text x="92" y="112" fill="#263247" font-family="Georgia, serif" font-size="30" font-weight="700">Heart Pump Simulation</text>
+  <text x="92" y="145" fill="#667085" font-family="Arial, sans-serif" font-size="16">System model  /  flow visualization  /  pressure response</text>
+
+  <g transform="translate(155 185)">
+    <path d="M176 64C128 2 42 30 38 104c-5 100 128 164 138 244 10-80 143-144 138-244-4-74-90-102-138-40Z"
+          fill="#f6a8a8" stroke="#b83232" stroke-width="12"/>
+    <path d="M176 348V214M176 214C135 185 128 139 132 104M176 214c41-29 48-75 44-110"
+          fill="none" stroke="#9f2626" stroke-width="10" stroke-linecap="round"/>
+    <path d="M176 348C176 445 252 486 330 486" fill="none" stroke="#b83232" stroke-width="16" stroke-linecap="round"/>
+    <path d="M176 348C176 445 100 486 22 486" fill="none" stroke="#b83232" stroke-width="16" stroke-linecap="round"/>
+  </g>
+
+  <g transform="translate(610 185)">
+    <rect x="0" y="0" width="445" height="330" rx="14" fill="#f8fafc" stroke="#b7c2d2"/>
+    <text x="24" y="38" fill="#263247" font-family="Arial, sans-serif" font-size="17" font-weight="700">Pressure response</text>
+    <g stroke="#dde4ee" stroke-width="1">
+      <path d="M55 70H415M55 125H415M55 180H415M55 235H415M55 290H415"/>
+      <path d="M55 70V290M127 70V290M199 70V290M271 70V290M343 70V290M415 70V290"/>
+    </g>
+    <path d="M55 258C86 258 94 224 124 224s43 8 72-36 50-57 79-57 42 73 73 73 38-121 67-121"
+          fill="none" stroke="#c83a3a" stroke-width="7" stroke-linecap="round"/>
+    <path d="M55 272C86 272 105 252 135 252s43-8 72-2 55 17 84-5 43-18 69-18 36 9 55 9"
+          fill="none" stroke="#5675a8" stroke-width="5" stroke-linecap="round" stroke-dasharray="10 8"/>
+  </g>
+</svg>

@@ -147,7 +147,7 @@ technologies:
 </table>
 
 <div class="media-gallery media-gallery-four">
-  <figure data-image-placeholder><a href="{{ site.baseurl }}/assets/images/improved-cad-isometric.png"><img src="{{ site.baseurl }}/assets/images/improved-cad-isometric.png" alt="Complete improved torque wrench isometric CAD view"></a><figcaption>Complete isometric CAD view</figcaption></figure>
+  <figure data-image-placeholder><a href="{{ site.baseurl }}/assets/images/improved-cad-isometric.png"><img src="{{ site.baseurl }}/assets/images/improved-cad-isometric.png" alt="Dimensioned isometric CAD view of the improved torque wrench"></a><figcaption>Dimensioned isometric CAD view</figcaption></figure>
   <figure data-image-placeholder><a href="{{ site.baseurl }}/assets/images/improved-cad-top.png"><img src="{{ site.baseurl }}/assets/images/improved-cad-top.png" alt="Dimensioned top view of the improved torque wrench"></a><figcaption>Dimensioned top view</figcaption></figure>
   <figure data-image-placeholder><a href="{{ site.baseurl }}/assets/images/improved-cad-side.png"><img src="{{ site.baseurl }}/assets/images/improved-cad-side.png" alt="Dimensioned side view of the improved torque wrench"></a><figcaption>Dimensioned side view</figcaption></figure>
   <figure data-image-placeholder><a href="{{ site.baseurl }}/assets/images/improved-cad-head-detail.png"><img src="{{ site.baseurl }}/assets/images/improved-cad-head-detail.png" alt="Reinforced head, fillets, and square drive detail"></a><figcaption>Reinforced head detail</figcaption></figure>
@@ -171,10 +171,13 @@ technologies:
   </tbody>
 </table>
 
+<!-- Granta screenshots not available yet. To show them, save them as
+     assets/images/granta-material-properties.png and granta-fatigue-curve.png and remove these comment markers.
 <div class="media-gallery media-gallery-two">
   <figure data-image-placeholder><a href="{{ site.baseurl }}/assets/images/granta-material-properties.png"><img src="{{ site.baseurl }}/assets/images/granta-material-properties.png" alt="Granta EduPack material datasheet"></a><figcaption>Granta material properties</figcaption></figure>
   <figure data-image-placeholder><a href="{{ site.baseurl }}/assets/images/granta-fatigue-curve.png"><img src="{{ site.baseurl }}/assets/images/granta-fatigue-curve.png" alt="Granta EduPack fatigue S-N curve"></a><figcaption>Granta fatigue S-N curve</figcaption></figure>
 </div>
+-->
 
 <h3>2.3 Analytical Design Verification</h3>
 
@@ -204,10 +207,13 @@ technologies:
 
 <p><strong>Applied torque:</strong> 600 in-lbf (67.79 N·m)</p>
 
+<!-- Boundary-condition image for the improved design not available yet. To show it, save it as
+     assets/images/improved-boundary-conditions.png and remove these comment markers.
 <figure data-image-placeholder>
   <a href="{{ site.baseurl }}/assets/images/improved-boundary-conditions.png"><img src="{{ site.baseurl }}/assets/images/improved-boundary-conditions.png" alt="Schematic of the improved torque wrench loading and boundary conditions"></a>
   <figcaption>Loading and boundary condition schematic (not an ANSYS screenshot)</figcaption>
 </figure>
+-->
 
 <h3>2.5 FEM Results</h3>
 
@@ -318,6 +324,11 @@ technologies:
   <div><span>Mass</span><strong>5.03292 × 0.2835 = 1.42683 lb</strong></div>
   <div><span>Raw material cost</span><strong>1.42683 × $0.7595 = $1.08</strong></div>
 </div>
+
+<figure data-image-placeholder>
+  <a href="{{ site.baseurl }}/assets/images/improved-mass-properties.png"><img src="{{ site.baseurl }}/assets/images/improved-mass-properties.png" alt="Mass properties of the improved torque wrench computed from the CAD solid"></a>
+  <figcaption>Mass properties computed from the CAD solid</figcaption>
+</figure>
 
 <table>
   <thead><tr><th>Property</th><th>Baseline</th><th>Improved</th></tr></thead>
